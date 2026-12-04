@@ -112,11 +112,11 @@
     ====================================================== -->
     <footer class="card bg-base-100 shadow-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-wrap justify-center gap-2">
-        <a href="#" class="btn btn-primary btn-sm">GitHub</a>
+        <a href="#" class="btn btn-primary btn-sm">contato</a>
         <a href="#" class="btn btn-neutral btn-sm">YouTube</a>
-        <a href="#" class="btn btn-ghost btn-sm">Contato</a>
+        <a href="https://github.com/rihan-777" class="btn btn-ghost btn-sm">GitHub</a>
       </div>
-      <p class="text-xs opacity-60">Feito por Seu Nome · 2026</p>
+      <p class="text-xs opacity-60">Feito por Rihan Pereira · 2026</p>
     </footer>
 
   </main>
@@ -127,23 +127,32 @@
   ====================================================== -->
   <script>
     // Dados iniciais (array de temas + variáveis que mudam)
-    const temas = ["dark", "light", "cupcake", "synthwave"];
+    const temas = ["dark", "light", "cupcake", "synthwave", "dracula"];
     let indice = 0;
     let curtidas = 0;
 
     // FUNÇÃO 1: aumentar as curtidas e mostrar no #contador
     function curtir() {
       // TODO 1: some 1 na variável curtidas (curtidas++)
+      curtidas++;
       // TODO 2: atualize o textContent do elemento com id "contador"
+      document.getElementById("contador").textContent = curtidas;
     }
 
     // FUNÇÃO 2: ciclar os temas (mesma lógica do semáforo!)
     function trocarTema() {
       // TODO 1: avance o indice (indice++)
+      indice++;
       // TODO 2: se indice >= temas.length, volte indice para 0
+      if (indice >= temas.length) {
+        indice = 0;
+      }
       // TODO 3: pegue const temaAtual = temas[indice]
+      const temaAtual = temas[indice];
       // TODO 4: mude o atributo "data-theme" em document.documentElement
+      document.documentElement.setAttribute("data-theme", temaAtual)
       // TODO 5: atualize o texto do botão "#btn-tema"
+      document.getElementById("btn-tema").textContent = "🎨 Tema: " + temaAtual;
     }
 
     // Eventos de clique (sem parênteses no nome da função!)
