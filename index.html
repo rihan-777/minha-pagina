@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Página Pessoal</title>
+
+  <!-- daisyUI v5 + Temas prontos + Tailwind CSS v4 (via CDN, sem precisar de npm) -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-base-200 text-base-content p-4 md:p-8">
+
+  <!-- CONTAINER PRINCIPAL CENTRALIZADO -->
+  <main class="max-w-3xl mx-auto flex flex-col gap-6">
+
+    <!-- =====================================================
+         1. CABEÇALHO (Avatar, Nome, Subtítulo e Botões)
+         PERSONALIZE: iniciais ou foto, nome, turma e máscara
+         Dica de máscara: mask-squircle | mask-circle | mask-hexagon | mask-heart
+    ====================================================== -->
+    <header class="card bg-base-100 shadow-lg p-6">
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+
+        <!-- Avatar (troque "LM" pelas suas iniciais ou coloque uma tag <img>) -->
+        <div class="w-20 h-20 mask mask-circle bg-primary text-primary-content flex items-center justify-center text-2xl font-bold shrink-0">
+          RP
+          <!-- <img src="sua-imagem.jpg"> -->
+        </div>
+
+        <!-- Nome e descrição curta -->
+        <div class="flex-1 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <h1 class="text-2xl md:text-3xl font-bold">Rihan Pereira</h1>
+            <span class="badge badge-info font-semibold">Estudante Dev</span>
+          </div>
+          <p class="text-sm opacity-75 mt-1">
+            meu nome e rihan tenho 17 anos e estudo programação
+          </p>
+        </div>
+
+        <!-- Botões interativos (ligados ao JavaScript lá embaixo) -->
+        <div class="flex flex-wrap justify-center gap-2">
+          <button id="btn-curtir" class="btn btn-secondary btn-sm">
+            ❤️ Curtir (<span id="contador">0</span>)
+          </button>
+          <button id="btn-tema" class="btn btn-outline btn-sm">
+            🎨 Tema: dark
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- =====================================================
+         2. SOBRE MIM (Texto + Etiquetas de habilidades)
+         PERSONALIZE: conte um pouco sobre você e troque as badges
+    ====================================================== -->
+    <section class="card bg-base-100 shadow-md p-6 gap-4">
+      <h2 class="text-xl font-bold">Sobre mim</h2>
+      <p class="leading-relaxed opacity-85">
+        Olá! meu nome e rihan pereira tenho 17 anos e estudo programação, gosto de jogar e estudar, sobre jogar gosto muito de um jogo chamado fortnite, sobre estudar gosto de estudar programação 
+      </p>
+
+      <!-- Etiquetas (badges) -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge badge-primary">HTML</span>
+        <span class="badge badge-secondary">Tailwind CSS</span>
+        <span class="badge badge-accent">JavaScript</span>
+        <span class="badge badge-outline">Fortnite</span>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. MEUS INTERESSES E PROJETOS (Grid responsivo)
+         PERSONALIZE: altere os emojis, títulos e descrições dos 3 cards
+         Dica: grid-cols-1 (celular) -> md:grid-cols-3 (computador)
+    ====================================================== -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <article class="card bg-base-100 shadow-md p-5 gap-2">
+        <span class="text-3xl">💻</span>
+        <h3 class="text-lg font-bold">Meus Projetos</h3>
+        <p class="text-sm opacity-75">
+          Sites, jogos e atividades que desenvolvi durante o semestre.
+        </p>
+      </article>
+
+      <article class="card bg-base-100 shadow-md p-5 gap-2">
+        <span class="text-3xl">🎮🕹️</span>
+        <h3 class="text-lg font-bold">Hobbies</h3>
+        <p class="text-sm opacity-75">
+          O que eu mais gosto de fazer no tempo livre jogar jogos(fortnite,valorant,gta 5 e rayman), escutar música e estudar programação.
+        </p>
+      </article>
+
+      <article class="card bg-base-100 shadow-md p-5 gap-2">
+        <span class="text-3xl">🚀</span>
+        <h3 class="text-lg font-bold">Metas</h3>
+        <p class="text-sm opacity-75">
+          Próximos passos que quero aprender em programação e tecnologia.
+        </p>
+      </article>
+
+    </section>
+
+    <!-- =====================================================
+         4. MEUS LINKS E RODAPÉ
+         PERSONALIZE: troque o href="#" pelos seus links reais
+    ====================================================== -->
+    <footer class="card bg-base-100 shadow-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap justify-center gap-2">
+        <a href="#" class="btn btn-primary btn-sm">GitHub</a>
+        <a href="#" class="btn btn-neutral btn-sm">YouTube</a>
+        <a href="#" class="btn btn-ghost btn-sm">Contato</a>
+      </div>
+      <p class="text-xs opacity-60">Feito por Seu Nome · 2026</p>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================
+       5. JAVASCRIPT (Apenas 2 funções simples!)
+       Vamos completar juntos durante a aula.
+  ====================================================== -->
+  <script>
+    // Dados iniciais (array de temas + variáveis que mudam)
+    const temas = ["dark", "light", "cupcake", "synthwave"];
+    let indice = 0;
+    let curtidas = 0;
+
+    // FUNÇÃO 1: aumentar as curtidas e mostrar no #contador
+    function curtir() {
+      // TODO 1: some 1 na variável curtidas (curtidas++)
+      // TODO 2: atualize o textContent do elemento com id "contador"
+    }
+
+    // FUNÇÃO 2: ciclar os temas (mesma lógica do semáforo!)
+    function trocarTema() {
+      // TODO 1: avance o indice (indice++)
+      // TODO 2: se indice >= temas.length, volte indice para 0
+      // TODO 3: pegue const temaAtual = temas[indice]
+      // TODO 4: mude o atributo "data-theme" em document.documentElement
+      // TODO 5: atualize o texto do botão "#btn-tema"
+    }
+
+    // Eventos de clique (sem parênteses no nome da função!)
+    document.getElementById("btn-curtir").addEventListener("click", curtir);
+    document.getElementById("btn-tema").addEventListener("click", trocarTema);
+  </script>
+
+</body>
+</html>
